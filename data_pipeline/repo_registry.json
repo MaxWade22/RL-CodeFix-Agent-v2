@@ -1,0 +1,118 @@
+{
+  "description": "Expanded curated pure-Python zero-dependency repository pool for Mini-Repo CodeFix Bench v2 (strict repo-level train/val/test split).",
+  "selection_criteria": {
+    "pure_python": true,
+    "zero_heavy_external_deps": true,
+    "max_pytest_seconds": 8.0,
+    "max_patch_lines": 20
+  },
+  "repos": [
+    {
+      "name": "mini_calc_repo",
+      "split": "smoke",
+      "source": "local:tests/fixtures/mini_calc_repo",
+      "test_target": "",
+      "notes": "Built-in 4-file pure-Python fixture for offline CI."
+    },
+    {
+      "name": "tabulate",
+      "split": "train",
+      "source": "https://github.com/astanin/python-tabulate.git",
+      "test_target": "",
+      "notes": "Verified OK (<0.5s pytest). Compact table formatter."
+    },
+    {
+      "name": "more-itertools",
+      "split": "train",
+      "source": "https://github.com/more-itertools/more-itertools.git",
+      "test_target": "tests/test_more.py",
+      "notes": "Verified OK. Targeted fast test_more.py for rapid GRPO rollouts."
+    },
+    {
+      "name": "boltons",
+      "split": "train",
+      "source": "https://github.com/mahmoud/boltons.git",
+      "test_target": "tests/test_iterutils.py",
+      "source_filter": "iterutils",
+      "notes": "Pure-Python stdlib-only utility suite; fast iterutils tests."
+    },
+    {
+      "name": "funcy",
+      "split": "train",
+      "source": "https://github.com/Suor/funcy.git",
+      "test_target": "",
+      "notes": "Pure-Python functional utilities, zero external deps."
+    },
+    {
+      "name": "toolz",
+      "split": "train",
+      "source": "https://github.com/pytoolz/toolz.git",
+      "test_target": "",
+      "notes": "Pure-Python functional data utilities, zero external deps."
+    },
+    {
+      "name": "sortedcontainers",
+      "split": "train",
+      "source": "https://github.com/grantjenks/python-sortedcontainers.git",
+      "test_target": "tests/test_coverage_sortedlist.py",
+      "source_filter": "sortedlist",
+      "notes": "Pure-Python sorted collections; fast focused test target."
+    },
+    {
+      "name": "parse",
+      "split": "train",
+      "source": "https://github.com/r1chardj0n3s/parse.git",
+      "test_target": "",
+      "notes": "Pure-Python format string parser, zero deps."
+    },
+    {
+      "name": "chardet",
+      "split": "train",
+      "source": "https://github.com/chardet/chardet.git",
+      "test_target": "",
+      "notes": "Pure-Python encoding detector."
+    },
+    {
+      "name": "cachetools",
+      "split": "val",
+      "source": "https://github.com/tkem/cachetools.git",
+      "test_target": "",
+      "notes": "Held-out validation repo: pure-Python memoization/cache library."
+    },
+    {
+      "name": "inflection",
+      "split": "val",
+      "source": "https://github.com/jpvanhal/inflection.git",
+      "test_target": "",
+      "notes": "Held-out validation repo: pure-Python string transformation."
+    },
+    {
+      "name": "colorama",
+      "split": "test",
+      "source": "https://github.com/tartley/colorama.git",
+      "test_target": "",
+      "notes": "Verified OK (<0.2s pytest). Unseen test repo."
+    },
+    {
+      "name": "tomli",
+      "split": "test",
+      "source": "https://github.com/hukkin/tomli.git",
+      "test_target": "",
+      "notes": "Unseen test repo: pure-Python TOML parser (stdlib tomllib upstream)."
+    },
+    {
+      "name": "jmespath",
+      "split": "test",
+      "source": "https://github.com/jmespath/jmespath.py.git",
+      "test_target": "",
+      "notes": "Unseen test repo: pure-Python JSON query engine."
+    },
+    {
+      "name": "semver",
+      "split": "test",
+      "source": "https://github.com/python-semver/python-semver.git",
+      "test_target": "",
+      "notes": "Unseen test repo: pure-Python semantic versioning."
+    }
+  ]
+}

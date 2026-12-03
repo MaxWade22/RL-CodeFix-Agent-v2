@@ -1,0 +1,39 @@
+# Stage 3 Multi-turn Observation-Masked GRPO (+ DAPO Clip-Higher) Config
+# Init from Stage 2 DPO merged checkpoint (or Stage 1 SFT merged for ablation)
+model_name_or_path: "./workspace/runs/dpo_qwen25_coder_3b_lora/final_merged"
+train_tasks_file: "./workspace/datasets/stage2_rollout/grpo_train_goldilocks.jsonl"
+repos_root: "./workspace/repos"
+output_dir: "./workspace/runs/grpo_qwen25_coder_3b_lora"
+
+# On-policy rollout settings (vLLM isolated subprocess -> zero CUDA env conflict)
+vllm_bin: "vllm"
+vllm_port: 18963
+vllm_gpu_memory_utilization: 0.72
+vllm_max_model_len: 16384
+rollout_temperature: 0.8
+rollout_workers: 6
+max_turns: 10
+reward_mode: "shaped"
+
+# GRPO + DAPO algorithm hyperparameters
+num_iterations: 6
+tasks_per_iter: 16
+group_size: 6
+ppo_epochs: 2
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-6
+clip_low: 0.20
+clip_high: 0.28       # DAPO Clip-Higher to avoid premature entropy collapse
+kl_beta: 0.04         # Schulman k3 KL penalty against Stage 2 init anchor
+kl_anchor: "init"
+max_grad_norm: 1.0
+max_seq_len: 8192
+
+# LoRA & memory settings (masked lm_head keeps 8K GRPO <= 16GB VRAM)
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: "all-linear"
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+seed: 42

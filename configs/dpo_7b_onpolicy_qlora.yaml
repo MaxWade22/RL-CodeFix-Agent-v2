@@ -1,0 +1,28 @@
+# Stage 2 Pure On-Policy 7B Badcase DPO v2 (0% off-policy Teacher fallback, gentle 1-epoch RPO-alpha)
+# Controlled ablation against mixed off-policy 7B DPO v1 (which over-pushed margin=+0.91 via Teacher style diff)
+model_name_or_path: "./workspace/runs/sft_qwen25_coder_7b_qlora/final_merged"
+train_file: "./workspace/datasets/dpo_7b_onpolicy_v2/dpo_train.jsonl"
+output_dir: "./workspace/runs/dpo_qwen25_coder_7b_onpolicy_v2"
+
+max_seq_len: 8192
+qlora: true
+two_phase_backward: true
+save_merged: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: "all-linear"
+
+beta: 0.1
+rpo_alpha: 0.25              # Stronger SFT NLL anchor on 7B on-policy Chosen
+length_normalize_logp: true  # Normalize per assistant token so long 10-turn rejects don't dominate short passes
+num_train_epochs: 1
+gradient_accumulation_steps: 16
+learning_rate: 2.0e-6
+warmup_ratio: 0.1
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+optim: "paged_adamw_8bit"
+seed: 42

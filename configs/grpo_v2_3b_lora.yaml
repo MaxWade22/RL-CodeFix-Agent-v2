@@ -1,0 +1,38 @@
+# Stage 3 Multi-turn Observation-Masked GRPO v2 (+ Persistent LoRA/AdamW + 10K Context + DAPO Clip-Higher)
+# Fixes GRPO v1 under-stepping (KL=0.00047) and long-failure truncation (>8192)
+model_name_or_path: "./workspace/runs/dpo_qwen25_coder_3b_lora/final_merged"
+train_tasks_file: "./workspace/datasets/stage2_rollout/grpo_train_goldilocks.jsonl"
+repos_root: "./workspace/repos"
+output_dir: "./workspace/runs/grpo_v2_qwen25_coder_3b_lora"
+
+vllm_bin: "vllm"
+vllm_port: 18963
+vllm_gpu_memory_utilization: 0.72
+vllm_max_model_len: 16384
+rollout_temperature: 0.8
+rollout_workers: 6
+max_turns: 10
+reward_mode: "shaped"
+
+# Tuned GRPO + DAPO schedule targeting healthy KL ~ 0.005-0.03
+num_iterations: 8
+tasks_per_iter: 16
+group_size: 6
+ppo_epochs: 2
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-5
+clip_low: 0.20
+clip_high: 0.28       # DAPO Clip-Higher
+kl_beta: 0.02         # Schulman k3 KL anchored against Stage 2 DPO via disable_adapter()
+kl_anchor: "init"
+persist_lora_across_iters: true
+max_grad_norm: 1.0
+max_seq_len: 10240    # Retain long negative-advantage 10-turn failures without skewing advantage mean!
+
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: "all-linear"
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+seed: 1024

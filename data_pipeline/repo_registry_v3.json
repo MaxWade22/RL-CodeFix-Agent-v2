@@ -1,0 +1,142 @@
+{
+  "description": "Expanded curated pure-Python zero-dependency repository pool for Mini-Repo CodeFix Bench v3 (Data Diversity Scaling: 14 train repos + strictly held-out cachetools val & colorama unseen test).",
+  "selection_criteria": {
+    "pure_python": true,
+    "zero_heavy_external_deps": true,
+    "max_pytest_seconds": 8.0,
+    "max_patch_lines": 20
+  },
+  "repos": [
+    {
+      "name": "mini_calc_repo",
+      "split": "smoke",
+      "source": "local:tests/fixtures/mini_calc_repo",
+      "test_target": "",
+      "notes": "Built-in 4-file pure-Python fixture for offline CI."
+    },
+    {
+      "name": "tabulate",
+      "split": "train",
+      "source": "https://github.com/astanin/python-tabulate.git",
+      "test_target": "",
+      "notes": "Original v2 train repo: compact table formatter (<0.5s pytest)."
+    },
+    {
+      "name": "more-itertools",
+      "split": "train",
+      "source": "https://github.com/more-itertools/more-itertools.git",
+      "test_target": "tests/test_more.py",
+      "notes": "Original v2 train repo: iterator recipes (fast test_more.py)."
+    },
+    {
+      "name": "boltons",
+      "split": "train",
+      "source": "https://github.com/mahmoud/boltons.git",
+      "test_target": "tests/test_iterutils.py",
+      "source_filter": "iterutils",
+      "notes": "Original v2 train repo: stdlib-only iterutils."
+    },
+    {
+      "name": "sortedcontainers",
+      "split": "train",
+      "source": "https://github.com/grantjenks/python-sortedcontainers.git",
+      "test_target": "tests/test_coverage_sortedlist.py",
+      "source_filter": "sortedlist",
+      "notes": "Original v2 train repo: B-tree sortedlist."
+    },
+    {
+      "name": "jmespath",
+      "split": "train",
+      "source": "https://github.com/jmespath/jmespath.py.git",
+      "test_target": "tests",
+      "source_filter": "jmespath",
+      "notes": "v3 new train repo: JSON query lexer/parser/visitor/functions (991 passed, 0.56s)."
+    },
+    {
+      "name": "mistune",
+      "split": "train",
+      "source": "https://github.com/lepture/mistune.git",
+      "test_target": "",
+      "source_filter": "src/mistune",
+      "notes": "v3 new train repo: multi-file Markdown parser & renderer (1327 passed, 2.80s)."
+    },
+    {
+      "name": "sqlparse",
+      "split": "train",
+      "source": "https://github.com/andialbrecht/sqlparse.git",
+      "test_target": "",
+      "source_filter": "sqlparse",
+      "notes": "v3 new train repo: multi-file SQL lexer/tokenizer/formatter (537 passed, 1.24s)."
+    },
+    {
+      "name": "tomli",
+      "split": "train",
+      "source": "https://github.com/hukkin/tomli.git",
+      "test_target": "",
+      "source_filter": "src/tomli",
+      "notes": "v3 new train repo: TOML parser (stdlib tomllib upstream, 0.24s)."
+    },
+    {
+      "name": "tomlkit",
+      "split": "train",
+      "source": "https://github.com/python-poetry/tomlkit",
+      "test_target": "tests/test_api.py",
+      "source_filter": "tomlkit",
+      "notes": "v3 new train repo: style-preserving TOML AST/serializer (303 passed, 0.35s)."
+    },
+    {
+      "name": "python-markdown",
+      "split": "train",
+      "source": "https://github.com/Python-Markdown/markdown.git",
+      "test_target": "tests/test_syntax/blocks",
+      "source_filter": "markdown",
+      "notes": "v3 new train repo: multi-file Python-Markdown block engine (312 passed, 0.69s)."
+    },
+    {
+      "name": "itsdangerous",
+      "split": "train",
+      "source": "https://github.com/pallets/itsdangerous.git",
+      "test_target": "tests/test_itsdangerous/test_serializer.py",
+      "source_filter": "src/itsdangerous",
+      "notes": "v3 new train repo: Pallets cryptographic signing & serialization (41 passed, 0.15s)."
+    },
+    {
+      "name": "inflection",
+      "split": "train",
+      "source": "https://github.com/jpvanhal/inflection.git",
+      "test_target": "",
+      "source_filter": "inflection",
+      "notes": "v3 new train repo: regex string inflection transformations (467 passed, 0.26s)."
+    },
+    {
+      "name": "toolz",
+      "split": "train",
+      "source": "https://github.com/pytoolz/toolz.git",
+      "test_target": "toolz/tests/test_itertoolz.py",
+      "source_filter": "itertoolz",
+      "notes": "v3 new train repo: functional iterator pipelines (51 passed, 0.22s)."
+    },
+    {
+      "name": "validators",
+      "split": "train",
+      "source": "https://github.com/python-validators/validators.git",
+      "test_target": "tests/test_url.py",
+      "source_filter": "url.py",
+      "notes": "v3 new train repo: URL parsing & validation (328 passed, 0.23s)."
+    },
+    {
+      "name": "cachetools",
+      "split": "val",
+      "source": "https://github.com/tkem/cachetools.git",
+      "test_target": "",
+      "notes": "Strictly held-out validation repo (identical to v2, never in train)."
+    },
+    {
+      "name": "colorama",
+      "split": "test",
+      "source": "https://github.com/tartley/colorama.git",
+      "test_target": "",
+      "notes": "Strictly held-out unseen test repo (identical to v2, never in train)."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Week 1 Baseline & Sandbox Configuration
+model:
+  name: "Qwen/Qwen2.5-Coder-7B-Instruct"
+  base_url: "http://127.0.0.1:8000/v1"   # Point to single RTX 4090 vLLM endpoint
+  api_key: "EMPTY"
+  temperature: 0.0
+  max_tokens_per_turn: 1024
+
+agent:
+  max_turns: 8
+  max_consecutive_duplicates: 2
+  terminate_on_hack: true
+
+sandbox:
+  pytest_timeout_sec: 10
+  prefer_tmpfs: true                     # Uses /dev/shm on Linux automatically
+  max_read_lines: 120
+  max_search_results: 30
+  max_test_output_lines: 80
+
+reward:
+  mode: "shaped"                         # "sparse" or "shaped"
+  pass_reward: 1.0
+  partial_pass_cap: 0.3
+  ast_progress_reward: 0.05
+  efficiency_bonus: 0.1
+  invalid_penalty: 0.2
+  hack_penalty: 0.5

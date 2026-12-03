@@ -1,0 +1,25 @@
+# Stage 2 Multi-turn Observation-Masked DPO (+ RPO-alpha) Config (init from Stage 1 SFT merged)
+model_name_or_path: "./workspace/runs/sft_qwen25_coder_3b_lora/final_merged"
+train_file: "./workspace/datasets/dpo_v1/dpo_train.jsonl"
+output_dir: "./workspace/runs/dpo_qwen25_coder_3b_lora"
+
+max_seq_len: 8192
+qlora: false
+save_merged: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: "all-linear"
+
+beta: 0.1
+rpo_alpha: 0.1
+length_normalize_logp: false
+
+num_train_epochs: 2
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-6
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+attn_implementation: "sdpa"

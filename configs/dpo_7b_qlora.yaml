@@ -1,0 +1,28 @@
+# Stage 2 Multi-turn Observation-Masked DPO (+ RPO-alpha) for 7B QLoRA -> Lossless CPU BF16 Merge
+model_name_or_path: "./workspace/runs/sft_qwen25_coder_7b_qlora/final_merged"
+train_file: "./workspace/datasets/dpo_7b_v1/dpo_train.jsonl"
+output_dir: "./workspace/runs/dpo_qwen25_coder_7b_qlora"
+
+max_seq_len: 8192
+qlora: true
+two_phase_backward: true     # Exact chain-rule sequential backward: holds only 1 8K graph in VRAM!
+save_merged: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0            # Deterministic forward for exact two-phase DPO gradients
+lora_target_modules: "all-linear"
+
+beta: 0.1
+rpo_alpha: 0.1
+length_normalize_logp: false
+
+num_train_epochs: 2
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-6
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+optim: "paged_adamw_8bit"
+seed: 42

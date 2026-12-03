@@ -1,0 +1,28 @@
+# Stage 1 Multi-turn Assistant-only Loss Mask SFT for 7B LoRA (RTX 5090 32GB)
+model_name_or_path: "./workspace/models/Qwen2.5-Coder-7B-Instruct"
+train_file: "./workspace/datasets/sft_v1/sft_train.jsonl"
+output_dir: "./workspace/runs/sft_qwen25_coder_7b_lora"
+
+max_seq_len: 8192
+use_lora: true
+qlora: false
+save_merged: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: "all-linear"
+
+num_train_epochs: 3
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-5
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.05
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+optim: "paged_adamw_8bit"
+logging_steps: 5
+report_to: "none"
+run_name: "sft_qwen25_coder_7b_lora_v1"

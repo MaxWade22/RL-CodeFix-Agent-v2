@@ -1,0 +1,40 @@
+# Stage 1 Multi-turn SFT v2.1 (14 repos + Turn-level Teacher-Artifact Hygiene Masking) for 7B QLoRA -> Lossless BF16 Merge
+model_name_or_path: "./workspace/models/Qwen2.5-Coder-7B-Instruct"
+train_file: "./workspace/datasets/sft_v2/sft_train.jsonl"
+output_dir: "./workspace/runs/sft_qwen25_coder_7b_qlora_v2_1_hygiene"
+
+max_seq_len: 8192
+# Surgical turn-level loss masking (~9.9% poisoned teacher turns -> -100; 100% of 14 repos & 241 trajs kept):
+#   1. Mask `search_code` turns containing regex `|` alternation (eliminates greedy T=0.0 pipe-loop truncation)
+#   2. Mask `finish` turns not preceded by `Pytest status: ALL PASSED` (eliminates partial-suite rationalize-and-finish)
+max_search_code_pipes: 0
+mask_unverified_finish: true
+
+use_lora: true
+qlora: true
+save_merged: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: "all-linear"
+
+# Surgical sparse untied embedding+lm_head patch for Qwen2.5-Coder-7B <tool_call> tokens (~14K params, 0 alignment tax)
+trainable_special_tokens:
+  - "<tool_call>"
+  - "</tool_call>"
+special_token_lr: 1.0e-3
+
+num_train_epochs: 3
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.5e-4
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.08
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+optim: "paged_adamw_8bit"
+logging_steps: 5
+report_to: "none"
+run_name: "sft_qwen25_coder_7b_qlora_v2_1_hygiene"

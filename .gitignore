@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+conda-meta/
+
+# Experiment artifacts, models, datasets, logs
+runs/
+outputs/
+checkpoints/
+wandb/
+logs/
+data/raw_repos/
+data/processed/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+*.parquet
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

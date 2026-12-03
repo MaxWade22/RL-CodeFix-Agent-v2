@@ -1,0 +1,35 @@
+# Stage 1 Multi-turn Assistant-only Loss Mask SFT (RTX 4090 24GB / RTX 5090 32GB)
+model_name_or_path: "./workspace/models/Qwen2.5-Coder-3B-Instruct"
+train_file: "./workspace/datasets/sft_v1/sft_train.jsonl"
+output_dir: "./workspace/runs/sft_qwen25_coder_3b_lora"
+
+max_seq_len: 8192
+use_lora: true
+qlora: false
+save_merged: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: "all-linear"
+
+# Surgical sparse embedding/lm_head training for Qwen2.5-Coder's collapsed <tool_call> tokens
+# (ids 151657/151658 share identical dead vectors with 284 unused vocab tokens in base weights)
+trainable_special_tokens:
+  - "<tool_call>"
+  - "</tool_call>"
+special_token_lr: 1.0e-3
+
+num_train_epochs: 4
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.5e-4
+lr_scheduler_type: "cosine"
+warmup_ratio: 0.08
+weight_decay: 0.01
+max_grad_norm: 1.0
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+optim: "adamw_torch"
+logging_steps: 5
+report_to: "none"
+run_name: "sft_qwen25_coder_3b_lora_v2"

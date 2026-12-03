@@ -1,0 +1,50 @@
+# Stage 3 Multi-turn Observation-Masked GRPO for 7B QLoRA -> Lossless CPU BF16 Merge (RTX 4090 24GB)
+# Starts from champion 7B Stage 1 SFT (32.5% Val / 40.0% Unseen Test / 95.0% Alignment Tax)
+# Trains on 9-repo 100%-full-suite-clean task pool (89 verified 7B Goldilocks + 125 clean v3 full-suite tasks)
+model_name_or_path: "./workspace/runs/sft_qwen25_coder_7b_qlora/final_merged"
+train_tasks_file: "./workspace/datasets/stage3_7b_grpo/grpo_7b_clean_9repos.jsonl"
+repos_root: "./workspace/repos"
+output_dir: "./workspace/runs/grpo_qwen25_coder_7b_qlora"
+
+# Phased single-GPU QLoRA + persistent LoRA + lossless CPU BF16 merge
+qlora: true
+persist_lora_across_iters: true
+keep_last_n_merged: 2
+
+num_iterations: 6
+tasks_per_iter: 12
+group_size: 6
+ppo_epochs: 2
+gradient_accumulation_steps: 12
+learning_rate: 8.0e-6
+weight_decay: 0.0
+max_grad_norm: 1.0
+
+# DAPO Clip-Higher + Schulman k3 KL anchored to frozen Stage 1 SFT + Adaptive KL Guardrail
+clip_low: 0.20
+clip_high: 0.28
+kl_beta: 0.04
+kl_anchor: "init"
+kl_target_max: 0.06
+kl_stop_max: 0.20
+reward_mode: "shaped"
+
+# Context & Rollout settings tuned for 7B BF16 on 24GB RTX 4090
+max_seq_len: 8192
+max_turns: 10
+rollout_temperature: 0.7
+rollout_workers: 3
+vllm_bin: "vllm"
+vllm_port: 18971
+vllm_gpu_memory_utilization: 0.86
+vllm_max_model_len: 16384
+vllm_max_num_seqs: 4
+
+# LoRA architecture (matches Stage 1 SFT)
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: "all-linear"
+gradient_checkpointing: true
+attn_implementation: "sdpa"
+seed: 42
